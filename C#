@@ -1,0 +1,59 @@
+using System;
+
+class ParametersDemo
+{
+    // 1. Optional parameter (default value if not passed)
+    static void Greet(string name = "Guest")
+    {
+        Console.WriteLine($"Hello, {name}!");
+    }
+
+    // 2. Named parameters (order doesn't matter when calling)
+    static void DisplayInfo(string name, int age)
+    {
+        Console.WriteLine($"{name} is {age} years old.");
+    }
+
+    // 3. Params (accepts variable number of arguments)
+    static void SumNumbers(params int[] numbers)
+    {
+        int sum = 0;
+        foreach (int n in numbers) sum += n;
+        Console.WriteLine($"Sum = {sum}");
+    }
+
+    // 4. Ref parameter (pass by reference, value can be modified)
+    static void DoubleValue(ref int x)
+    {
+        x *= 2;
+    }
+
+    // 5. Out parameter (must assign inside the method)
+    static void GetValues(out int a, out int b)
+    {
+        a = 10;
+        b = 20;
+    }
+
+    static void Main()
+    {
+        // Optional parameter
+        Greet();
+        Greet("Lilly");
+
+        // Named parameters
+        DisplayInfo(age: 25, name: "John");
+
+        // Params
+        SumNumbers(1, 2, 3, 4, 5);
+
+        // Ref
+        int num = 5;
+        DoubleValue(ref num);
+        Console.WriteLine($"After DoubleValue: {num}");
+
+        // Out
+        GetValues(out int x, out int y);
+        Console.WriteLine($"Out values: {x}, {y}");
+    }
+}
